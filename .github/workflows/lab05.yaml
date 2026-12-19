@@ -3,7 +3,7 @@ run-name: CI on ${{ github.ref_name }} by ${{ github.actor }}
 
 on:
   push:
-    #branches: [main]
+   branches: [main]
   pull_request:
   workflow_dispatch:
 
