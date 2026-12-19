@@ -27,6 +27,7 @@ jobs:
         run: python3 app.py
 
   writer:
+    needs: inspect
     runs-on: ubuntu-latest
     steps:
       - name: Who and where am I
