@@ -1,0 +1,38 @@
+name: Capstone CI
+run-name: CI on ${{ github.ref_name }} by ${{ github.actor }}
+
+on:
+  push:
+    #branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  APP_NAME: capstone
+
+jobs:
+  build:
+    name: Build and run
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Show context
+        run: |
+          echo "App:    $APP_NAME"
+          echo "Event:  ${{ github.event_name }}"
+          echo "Commit: ${{ github.sha }}"
+          python --version
+
+      - name: Run app
+        run: python app.py
