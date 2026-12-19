@@ -25,3 +25,13 @@ jobs:
 
       - name: Run the app
         run: python3 app.py
+	
+  writer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Who and where am I
+        run: |
+          echo "OS: $RUNNER_OS" >> test.txt
+          echo "User: $(whoami)" >> test.txt
+          echo "Dir: $(pwd)" >> test.txt 
+          cat test.txt
