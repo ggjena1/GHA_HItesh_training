@@ -1,8 +1,12 @@
 name: Config lab
-
+run-name: CI on ${{ github.ref_name }} by ${{ github.actor }}
 on:
   push:
     branches: ["lab/**"]
+
+defaults:
+  run:
+    shell: bash
 
 permissions:
   contents: read
