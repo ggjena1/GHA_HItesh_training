@@ -12,11 +12,12 @@ permissions:
   contents: read
 
 jobs:
-  hidden-failure:
+  slow:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: List a folder that does not exist
+      - name: Pretend to build
         run: |
-          ls missing-folder | tee listing.txt
-          echo "reached the end"
+          echo "Building ${{ github.sha }}"
+          sleep 90
+          echo "Finished"
