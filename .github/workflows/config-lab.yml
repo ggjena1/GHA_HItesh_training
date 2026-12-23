@@ -1,8 +1,7 @@
 name: Config lab
 run-name: CI on ${{ github.ref_name }} by ${{ github.actor }}
 on:
-  push:
-    branches: ["lab/**"]
+  pull_request:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -16,34 +15,25 @@ permissions:
   contents: read
 
 
-
 jobs:
   read-only:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v5
-      - name: Try to push a commit
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          echo "Built from $GITHUB_SHA" > build-info.txt
-          git add build-info.txt
-          git commit -m "Update build info"
-          git push
+      - name: Try to comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" -f body="Hello from read-only"
 
-  can-push:
+  can-comment:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: write
+      pull-requests: write
     steps:
-      - uses: actions/checkout@v5
-      - name: Push a commit
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          echo "Built from $GITHUB_SHA" > build-info.txt
-          git add build-info.txt
-          git commit -m "Update build info"
-          git push
+      - name: Comment on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" -f body="Hello from can-comment"
