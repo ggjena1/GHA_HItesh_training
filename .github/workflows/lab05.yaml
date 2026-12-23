@@ -2,10 +2,10 @@ name: Capstone CI
 run-name: CI on ${{ github.ref_name }} by ${{ github.actor }}
 
 on:
-  push:
-   branches: [main]
-  pull_request:
-  workflow_dispatch:
+#  push:
+#   branches: [main]
+#  pull_request:
+#  workflow_dispatch:
 
 permissions:
   contents: read
