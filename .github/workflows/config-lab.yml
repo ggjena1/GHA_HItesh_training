@@ -16,21 +16,22 @@ permissions:
   contents: read
 
 jobs:
-  hung:
-    runs-on: ubuntu-latest
-    timeout-minutes: 1
-    steps:
-      - name: Pretend to hang
-        run: |
-          sleep 300
-          echo "Finished"
-
-  experimental:
+  read-only:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Experimental check
-        run: exit 1
-        continue-on-error: true
-      - name: Next step
-        run: echo "Still running"
+      - name: Try to create a label
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/labels" -f name=config-lab
+
+  can-label:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Create a label
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$GITHUB_REPOSITORY/labels" -f name=config-lab
