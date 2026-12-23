@@ -15,23 +15,35 @@ defaults:
 permissions:
   contents: read
 
+
+
 jobs:
   read-only:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Try to create a label
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api "repos/$GITHUB_REPOSITORY/labels" -f name=config-lab
+      - uses: actions/checkout@v5
+      - name: Try to push a commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "Built from $GITHUB_SHA" > build-info.txt
+          git add build-info.txt
+          git commit -m "Update build info"
+          git push
 
-  can-label:
+  can-push:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      issues: write
+      contents: write
     steps:
-      - name: Create a label
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api "repos/$GITHUB_REPOSITORY/labels" -f name=config-lab
+      - uses: actions/checkout@v5
+      - name: Push a commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "Built from $GITHUB_SHA" > build-info.txt
+          git add build-info.txt
+          git commit -m "Update build info"
+          git push
