@@ -16,12 +16,21 @@ permissions:
   contents: read
 
 jobs:
-  slow:
+  hung:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Pretend to hang
+        run: |
+          sleep 300
+          echo "Finished"
+
+  experimental:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Pretend to build
-        run: |
-          echo "Building ${{ github.sha }}"
-          sleep 90
-          echo "Finished"
+      - name: Experimental check
+        run: exit 1
+        continue-on-error: true
+      - name: Next step
+        run: echo "Still running"
