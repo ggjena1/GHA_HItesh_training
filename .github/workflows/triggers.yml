@@ -6,7 +6,7 @@ on:
     branches: ["release/**"]
     paths: ["app.py", "tests/**"]
   schedule:
-    - cron: "37 18 * * 1-5"
+    - cron: "57 18 * * 1-5"
       timezone: "Asia/Kolkata"
   workflow_dispatch:
     inputs:
